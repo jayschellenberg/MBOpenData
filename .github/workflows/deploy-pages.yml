@@ -14,11 +14,14 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Build and deploy are separate jobs on purpose. The docs/ artifact is ~266 MB
+# (the LFS PMTiles file); when deploy-pages ran in the same job, right after the
+# upload, GitHub had not listed the artifact yet and the deploy failed with
+# "No artifacts named github-pages were found" (2026-11-27). The Pages source
+# must be "GitHub Actions": the branch (/docs) source cannot serve the LFS file
+# and publishes its 134-byte pointer instead.
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,5 +34,12 @@ jobs:
         with:
           path: docs
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
