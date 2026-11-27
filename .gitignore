@@ -17,6 +17,7 @@ _freeze/
 # R artifacts
 .Rhistory
 .RData
+.RData*
 .RDataTmp*
 .Rproj.user/
 

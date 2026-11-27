@@ -1,5 +1,7 @@
 # Manitoba Assessment Parcels — 3D Value Map
 
+Status: Done | Next: tbd | Blocked: none | Updated: 2026-11-01
+
 Interactive 3D visualization of 437,000+ property assessment parcels across Manitoba, with height encoding assessed value and color encoding municipality.
 
 **Live map**: [jayschellenberg.github.io/MBOpenData](https://jayschellenberg.github.io/MBOpenData)
