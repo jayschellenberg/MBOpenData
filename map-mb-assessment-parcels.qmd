@@ -29,6 +29,7 @@ library(duckdb)
 library(DBI)
 library(freestiler)
 library(mapgl)
+source("R/protomaps-basemap.R")  # Protomaps basemap: maplibre() default + protomaps_style() (replaces CARTO)
 library(arrow)
 library(geoarrow)
 library(dplyr)
@@ -241,7 +242,7 @@ total_vals <- muni_sf$Total_Assessed[!is.na(muni_sf$Total_Assessed)]
 q_breaks <- as.numeric(quantile(total_vals, probs = c(0, 0.2, 0.4, 0.6, 0.8, 1.0)))
 
 m <- maplibre(
-  style = carto_style("positron"),
+  style = protomaps_style("light"),
   center = c(-98.0, 55.0),
   zoom = 5,
   pitch = 30,
