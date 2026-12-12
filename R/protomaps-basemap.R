@@ -19,7 +19,7 @@
 # PROTOMAPS_PMTILES in the environment overrides the archive URL.
 
 PROTOMAPS_PMTILES <-
-  "https://pub-091058079bf6458da1681945177e1682.r2.dev/basemap-manitoba.pmtiles"
+  "https://maps.jksmaps.com/basemap-manitoba.pmtiles"
 PROTOMAPS_ATTRIBUTION <- paste0(
   '<a href="https://protomaps.com">Protomaps</a> &copy; ',
   '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>')
